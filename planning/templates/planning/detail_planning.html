@@ -1,0 +1,91 @@
+<html>
+  <head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'planning/style.css' %}?v3">
+  </head>
+
+  <body>
+    <section class="main-card-custom">
+      <header style="display: flex; align-items: center;">
+        <h2>Detail Planning</h2>
+
+        <span style="margin-left: auto; display: flex; gap: 16px;">
+          <p>Start: {{ planning.start }}</p>
+          <p>End: {{ planning.end }}</p>
+        </span>
+      </header>
+
+      <div class="tasks-freetimes">
+        <div id="task">
+          <div class="list-header">
+            <h3>Tasks</h3>
+            <span>
+              <a href={% url 'planning:create_task' planning_id=planning.id %}>
+                <button class='button-create'>Create new task</button>
+              </a>
+            </span>
+          </div>
+          <table>
+            {% for t in planning.tasks %}
+            <tr>
+              <td>{{ t }}</td>
+              <td>
+                <a href={% url 'planning:edit_task' planning_id=planning.id id=t.id %}>
+                  <button class="button-edit">Edit</button>
+                </a>
+              </td>
+              <td>
+                <a href={% url 'planning:delete_task' planning_id=planning.id id=t.id %}>
+                  <button class="button-delete">Delete</button>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td>None task registered</td>
+            </tr>
+            {% endfor %}
+          </table>
+
+        </div>
+
+        <div>
+          <div class="list-header">
+            <h3>Free times</h3>
+            <span>
+              <a href={% url 'planning:create_freetime' planning_id=planning.id %}>
+                <button class="button-create">Create new free time</button>
+              </a>
+            </span>
+          </div>
+          <table>
+            {% for t in planning.freetimes %}
+            <tr>
+              <td>{{ t }}</td>
+              <td>
+                <a href={% url 'planning:edit_freetime' planning_id=planning.id id=t.id %}>
+                  <button class="button-edit">Edit</button>
+                </a>
+              </td>
+              <td>
+                <a href={% url 'planning:delete_freetime' planning_id=planning.id id=t.id %}>
+                  <button class="button-delete">Delete</button>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td>None task registered</td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+      </div>
+
+      <a href={% url 'planning:schedule:create_schedule' planning_id=planning.id %}>
+        <button class="button-create">Create schedule</button>
+      </a>
+    </section>
+
+  </body>
+</html>

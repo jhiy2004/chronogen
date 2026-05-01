@@ -1,0 +1,53 @@
+<html>
+  <head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'planning/style.css' %}?v1">
+  </head>
+
+  <body>
+    <section style="padding: 16px;">
+      <h2 style="text-align: center;">Preview Schedule</h2>
+      <div class="schedule-section">
+        <div class="schedule-board">
+          {% for _, day in days.items %}
+          <div class="schedule-card">
+            <h3>{{ day.name }}</h3>
+            {% for frag in day.fragments %}
+            <div class="day-frag">
+              <div class="day-frag-top">
+                <p>{{ frag.start }}</p>
+              </div>
+              <div class="day-frag-middle">
+                <p>{{ frag.name }}</p>
+                <p>{{ frag.duration }}</p>
+              </div>
+              <div class="day-frag-bottom">
+                <p>{{ frag.end }}</p>
+              </div>
+            </div>
+            {% endfor %}
+            <p>Remaining: {{day.remaining}}</p>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="tasks-board">
+          <h3>Tasks</h3>
+          {% for t in remaining %}
+          <div class="task-card">
+            <p>{{t.name}}</p>
+            <p>{{t.remaining}} minutes remaining</p>
+          </div>
+          {% endfor %}
+          <p>Total waste: {{ waste }}</p>
+        </div>
+      </div>
+
+      <form method="post" action={% url 'planning:schedule:save_schedule' planning_id=planning_id %}>
+        {% csrf_token %}
+
+        <button type="submit" class="button-create">Save schedule</button>
+      </form>
+    </section>
+  </body>
+</html>

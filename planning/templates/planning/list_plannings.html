@@ -1,0 +1,23 @@
+<html>
+  <head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'planning/style.css' %}">
+  </head>
+
+  <body>
+
+    <div class="centered-card">
+      <section class="main-card">
+        <h2>List plannings</h2>
+        <ul>
+          {% for planning in planning_list %}
+          <a style="text-decoration: none;" href={% url 'planning:detail_planning' id=planning.id %}>
+            <li>{{ planning.start }} -> {{planning.end}}</li>
+          </a>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>
+

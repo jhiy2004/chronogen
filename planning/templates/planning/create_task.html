@@ -1,0 +1,21 @@
+<html>
+  <head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'planning/style.css' %}">
+  </head>
+
+  <body>
+    <div class="centered-card">
+      <section class="main-card">
+        <h2>{{ title }}</h2>
+
+        <form method={{ method }}>
+          {% csrf_token %}
+          {{ form }}
+          <button type="submit" class="button-submit">{{ button }}</button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+
